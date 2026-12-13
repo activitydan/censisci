@@ -30,6 +30,9 @@ public class RilievoPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelega
     private var bussola: CLHeading?
     private var inAttesaPermesso: CAPPluginCall?
     private var daMostrare: URL?
+    /// Da quanti secondi di fila il telefono va più forte di un passo svelto: in auto la realtà aumentata non regge.
+    private var secondiInViaggio = 0.0
+    private var ultimaVelocita: Date?
 
     // MARK: - Telefono e permessi
 
@@ -111,6 +114,14 @@ public class RilievoPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelega
 
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let nuovo = locations.last, nuovo.horizontalAccuracy >= 0 else { return }
+        // La velocità vale solo con un buon segnale: al chiuso il telefono ogni tanto ne inventa una
+        let veloce = nuovo.speed >= 3 && nuovo.horizontalAccuracy <= 20 && nuovo.speedAccuracy >= 0 && nuovo.speedAccuracy <= 1.5
+        if veloce, let prima = ultimaVelocita {
+            secondiInViaggio += min(2, max(0, nuovo.timestamp.timeIntervalSince(prima)))
+        } else if !veloce {
+            secondiInViaggio = 0
+        }
+        ultimaVelocita = nuovo.timestamp
         // Tra due letture vicine nel tempo si tiene la più precisa
         if let prima = ultimo, nuovo.timestamp.timeIntervalSince(prima.timestamp) < 5, prima.horizontalAccuracy < nuovo.horizontalAccuracy { return }
         ultimo = nuovo
@@ -195,12 +206,19 @@ public class RilievoPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelega
                 }
                 let misuratore = MisuraARViewController()
                 misuratore.modalPresentationStyle = .fullScreen
-                misuratore.allaFine = { [weak self] esito in
+                misuratore.formatoIniziale = call.getString("formato")
+                misuratore.inMovimento = { [weak self] in
+                    guard let io = self, let quando = io.ultimaVelocita else { return false }
+                    return io.secondiInViaggio >= 3 && Date().timeIntervalSince(quando) < 5
+                }
+                misuratore.allaFine = { [weak self] esito, formato in
+                    // Il formato può essere cambiato anche da chi poi esce senza scattare
                     guard var r = esito else {
-                        call.resolve(["annullato": true])
+                        call.resolve(["annullato": true, "formato": formato])
                         return
                     }
                     r["annullato"] = false
+                    r["formato"] = formato
                     // Posizione e direzione sono quelle lette mentre si misurava
                     if let p = self?.punto() { r["punto"] = p }
                     if let d = self?.direzione() { r["direzione"] = d }

@@ -17,6 +17,15 @@
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		AA0000020000000000000108 /* Ritaglio.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000108 /* Ritaglio.swift */; };
+		AA0000020000000000000107 /* Formato.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000107 /* Formato.swift */; };
+		AA0000020000000000000106 /* FiltroDistanza.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000106 /* FiltroDistanza.swift */; };
+		AA0000020000000000000105 /* Mira.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000105 /* Mira.swift */; };
+		AA0000020000000000000104 /* Bordo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000104 /* Bordo.swift */; };
+		AA0000020000000000000103 /* Aggancio.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000103 /* Aggancio.swift */; };
+		AA0000020000000000000102 /* Piano.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000102 /* Piano.swift */; };
+		AA0000020000000000000101 /* Sagoma.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000101 /* Sagoma.swift */; };
+		AA0000020000000000000100 /* Tinta.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000100 /* Tinta.swift */; };
 		AA0000020000000000000003 /* MisuraARViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000003 /* MisuraARViewController.swift */; };
 		AA0000020000000000000002 /* RilievoPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000002 /* RilievoPlugin.swift */; };
 		AA0000020000000000000001 /* PonteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000001 /* PonteViewController.swift */; };
@@ -34,6 +43,15 @@
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		AA0000010000000000000108 /* Ritaglio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ritaglio.swift; sourceTree = "<group>"; };
+		AA0000010000000000000107 /* Formato.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formato.swift; sourceTree = "<group>"; };
+		AA0000010000000000000106 /* FiltroDistanza.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltroDistanza.swift; sourceTree = "<group>"; };
+		AA0000010000000000000105 /* Mira.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mira.swift; sourceTree = "<group>"; };
+		AA0000010000000000000104 /* Bordo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bordo.swift; sourceTree = "<group>"; };
+		AA0000010000000000000103 /* Aggancio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Aggancio.swift; sourceTree = "<group>"; };
+		AA0000010000000000000102 /* Piano.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Piano.swift; sourceTree = "<group>"; };
+		AA0000010000000000000101 /* Sagoma.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sagoma.swift; sourceTree = "<group>"; };
+		AA0000010000000000000100 /* Tinta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tinta.swift; sourceTree = "<group>"; };
 		AA0000010000000000000003 /* MisuraARViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MisuraARViewController.swift; sourceTree = "<group>"; };
 		AA0000010000000000000002 /* RilievoPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RilievoPlugin.swift; sourceTree = "<group>"; };
 		AA0000010000000000000001 /* PonteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PonteViewController.swift; sourceTree = "<group>"; };
@@ -75,6 +93,15 @@
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
+				AA0000010000000000000108 /* Ritaglio.swift */,
+				AA0000010000000000000107 /* Formato.swift */,
+				AA0000010000000000000106 /* FiltroDistanza.swift */,
+				AA0000010000000000000105 /* Mira.swift */,
+				AA0000010000000000000104 /* Bordo.swift */,
+				AA0000010000000000000103 /* Aggancio.swift */,
+				AA0000010000000000000102 /* Piano.swift */,
+				AA0000010000000000000101 /* Sagoma.swift */,
+				AA0000010000000000000100 /* Tinta.swift */,
 				AA0000010000000000000003 /* MisuraARViewController.swift */,
 				AA0000010000000000000002 /* RilievoPlugin.swift */,
 				AA0000010000000000000001 /* PonteViewController.swift */,
@@ -171,6 +198,15 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				AA0000020000000000000108 /* Ritaglio.swift in Sources */,
+				AA0000020000000000000107 /* Formato.swift in Sources */,
+				AA0000020000000000000106 /* FiltroDistanza.swift in Sources */,
+				AA0000020000000000000105 /* Mira.swift in Sources */,
+				AA0000020000000000000104 /* Bordo.swift in Sources */,
+				AA0000020000000000000103 /* Aggancio.swift in Sources */,
+				AA0000020000000000000102 /* Piano.swift in Sources */,
+				AA0000020000000000000101 /* Sagoma.swift in Sources */,
+				AA0000020000000000000100 /* Tinta.swift in Sources */,
 				AA0000020000000000000003 /* MisuraARViewController.swift in Sources */,
 				AA0000020000000000000002 /* RilievoPlugin.swift in Sources */,
 				AA0000020000000000000001 /* PonteViewController.swift in Sources */,
@@ -304,14 +340,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.15;
+				MARKETING_VERSION = 1.16;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = it.rilievo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -326,14 +362,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.15;
+				MARKETING_VERSION = 1.16;
 				PRODUCT_BUNDLE_IDENTIFIER = it.rilievo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
