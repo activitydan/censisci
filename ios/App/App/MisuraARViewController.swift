@@ -816,17 +816,14 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
         }
         guard serve, let foto = fotoDi(frame, s) else { return }
         var nuovo = [Float](repeating: 0, count: 3)
-        var mosso = false
         for p in punti {
             guard let a = p.aggancio, !a.finito() else { continue }
             guard a.guarda(foto), a.certa() else { continue }
             a.punto(&nuovo)
             guard finiti(nuovo), MisuraAR.tra(nuovo, p.p) >= 0.0015 else { continue }
             p.p = nuovo
-            mosso = true
-        }
-        if mosso {
-            for m in misure where !m.circa { m.rifai() }
+            // Si rifanno solo le misure che poggiano sul punto che si è mosso
+            for m in misure where m.a === p || m.b === p { m.rifai() }
         }
     }
 
@@ -1481,9 +1478,11 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
             punto.p = nuovo.p
             punto.n = nuovo.n
             punto.aggancio = nil
-            // Una misura ritoccata a mano non è più quella indicativa presa dalla forma
-            m.circa = false
-            m.rifai()
+            // Si rifanno tutte le misure che poggiano su quel punto: larghezza e altezza di una forma hanno un angolo in comune
+            for altra in misure where altra.a === punto || altra.b === punto {
+                altra.circa = false
+                altra.rifai()
+            }
         }
         quote.lente = proietta(punto.p, sguardoFermo) ?? bersaglio
         ridisegna(sguardoFermo)
