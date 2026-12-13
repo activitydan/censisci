@@ -5,7 +5,7 @@ import { formatoValido } from "./formato-scatto";
 import type { EstremiAr, FormatoScatto, Posizione, Punto, VistaAr } from "./tipi";
 
 /**
- * Ponte con l'app Android. Nel browser `nativo` è falso e niente di questo viene usato:
+ * Ponte con l'app installata (Android, e iPhone con le stesse voci). Nel browser `nativo` è falso e niente di questo viene usato:
  * la stessa interfaccia gira come web-app e come app installata.
  */
 /** `spazio`: gli estremi nello spazio, per poterli ritoccare sulla foto. */
@@ -13,7 +13,7 @@ type MisuraNativa = { cm: number; circa?: boolean; a?: Punto; b?: Punto; spazio?
 type EsitoMisura = { annullato: boolean; formato?: unknown; foto?: string; larghezza?: number; altezza?: number; misure?: { cm: number; circa?: unknown; a?: Punto; b?: Punto; spazio?: unknown }[]; vista?: unknown; punto?: unknown; direzione?: unknown };
 
 interface PonteRilievo {
-  dispositivo(): Promise<{ marca: string; modello: string; android: string; versione: string }>;
+  dispositivo(): Promise<{ marca: string; modello: string; android: string; sistema?: string; versione: string }>;
   chiediPermessi(): Promise<{ fotocamera: boolean; posizione: boolean; precisa?: boolean }>;
   avviaPosizione(): Promise<{ attivo: boolean }>;
   fermaPosizione(): Promise<void>;
@@ -42,7 +42,7 @@ export async function dispositivoNativo() {
   const d = await ponte.dispositivo();
   const marca = d.marca ? d.marca.charAt(0).toUpperCase() + d.marca.slice(1) : "";
   const modello = d.modello.toLowerCase().startsWith(d.marca.toLowerCase()) ? d.modello : `${marca} ${d.modello}`.trim();
-  return { dispositivo: `${modello} · Android ${d.android}`, browser: `App Censisci ${d.versione}`.trim() };
+  return { dispositivo: `${modello} · ${d.sistema ?? "Android"} ${d.android}`, browser: `App Censisci ${d.versione}`.trim() };
 }
 
 /** Chiede insieme fotocamera e posizione, una volta sola, e dice quali sono concesse. */
