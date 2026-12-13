@@ -325,6 +325,8 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
     private let tastoGriglia = UIButton(type: .system)
     private let tastoFormato = UIButton(type: .system)
     private let prendi = UIButton(type: .system)
+    /// Compare solo quando il sensore di profondità sta davvero dando le sue letture.
+    private let sensore = Riga()
 
     private var misure: [MisuraAR] = []
     private var aperto: PuntoFisso?
@@ -447,6 +449,16 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
         prendi.isHidden = true
         view.addSubview(prendi)
 
+        sensore.text = "Sensore di profondità attivo"
+        sensore.font = .systemFont(ofSize: 12, weight: .medium)
+        sensore.textColor = .white
+        sensore.backgroundColor = UIColor(red: 0.043, green: 0.071, blue: 0.149, alpha: 0.75)
+        sensore.layer.cornerRadius = 14
+        sensore.layer.masksToBounds = true
+        sensore.translatesAutoresizingMaskIntoConstraints = false
+        sensore.isHidden = true
+        view.addSubview(sensore)
+
         let guida = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
             chiudi.topAnchor.constraint(equalTo: guida.topAnchor, constant: 12),
@@ -471,7 +483,9 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
             scatto.trailingAnchor.constraint(equalTo: guida.trailingAnchor, constant: -24),
             prendi.centerXAnchor.constraint(equalTo: guida.centerXAnchor),
             prendi.bottomAnchor.constraint(equalTo: piu.topAnchor, constant: -16),
-            prendi.heightAnchor.constraint(equalToConstant: 48)
+            prendi.heightAnchor.constraint(equalToConstant: 48),
+            sensore.topAnchor.constraint(equalTo: chiudi.bottomAnchor, constant: 8),
+            sensore.leadingAnchor.constraint(equalTo: chiudi.leadingAnchor)
         ])
 
         chiudi.addTarget(self, action: #selector(toccaChiudi), for: .touchUpInside)
@@ -543,6 +557,8 @@ final class MisuraARViewController: UIViewController, ARSessionDelegate {
         // Durante il ritocco l'immagine è ferma: i fotogrammi nuovi non si guardano
         guard fermo == nil, !finito else { return }
         leggiStato(frame.camera)
+        let conSensore = frame.sceneDepth != nil
+        if sensore.isHidden == conSensore { sensore.isHidden = !conSensore }
         let sguardo = guarda(frame)
         let centro = CGPoint(x: quote.bounds.midX, y: quote.bounds.midY)
         mira = segue ? colpisci(centro, frame) : nil
