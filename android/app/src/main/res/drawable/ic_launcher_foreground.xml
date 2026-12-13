@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Il cartello di precedenza sopra la linea di misura, al centro e dentro la zona che nessun telefono ritaglia -->
+    <group
+        android:scaleX="1.1"
+        android:scaleY="1.1"
+        android:translateX="18.8"
+        android:translateY="18.8">
+        <path
+            android:pathData="M15,12h34L32,41.4Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M14,50h36M14,47v6M50,47v6"
+            android:strokeColor="#2B8CCE"
+            android:strokeWidth="3"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposte di nome, logo e identità</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --testo: #16203a; --tenue: #5a657c; --bordo: #e3e6ec; --fondo: #f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--testo); font: 14px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 56px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 600; }
+  h2 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+  h3 { font-size: 16px; margin: 0; font-weight: 600; }
+  p { margin: 0; }
+  .guida { color: var(--tenue); max-width: 70ch; margin-top: 6px; }
+  section { margin-top: 40px; }
+  .griglia { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); margin-top: 16px; }
+  .riquadro { border: 1px solid var(--bordo); border-radius: 7px; padding: 16px; background: #fff; }
+
+  /* Caratteri delle tre identità */
+  .car-t { --titoli: "Titillium Web", "Segoe UI", sans-serif; --scritto: "Titillium Web", "Segoe UI", sans-serif; --numeri: "Titillium Web", "Segoe UI", sans-serif; --peso: 700; }
+  .car-b { --titoli: "Barlow Semi Condensed", Bahnschrift, "Arial Narrow", sans-serif; --scritto: Barlow, "Segoe UI", sans-serif; --numeri: "Barlow Semi Condensed", Bahnschrift, sans-serif; --peso: 700; }
+  .car-p { --titoli: "IBM Plex Sans", "Segoe UI", sans-serif; --scritto: "IBM Plex Sans", "Segoe UI", sans-serif; --numeri: "IBM Plex Mono", Consolas, monospace; --peso: 600; }
+  .car-i { --titoli: Inter, "Segoe UI", sans-serif; --scritto: Inter, "Segoe UI", sans-serif; --numeri: Inter, "Segoe UI", sans-serif; --peso: 600; }
+
+  /* Loghi */
+  .logo .riga { display: flex; align-items: center; gap: 14px; }
+  .tessera { width: 88px; height: 88px; border-radius: 20px; background: var(--tinta); color: var(--sopra); flex: none; display: grid; place-items: center; }
+  .tessera.chiara { border: 1px solid var(--bordo); }
+  .tessera svg { width: 100%; height: 100%; }
+  .piccoli { display: flex; align-items: flex-end; gap: 10px; color: var(--testo); }
+  .piccoli svg:nth-child(1) { width: 40px; height: 40px; }
+  .piccoli svg:nth-child(2) { width: 24px; height: 24px; }
+  .piccoli svg:nth-child(3) { width: 16px; height: 16px; }
+  .marchio { display: inline-flex; align-items: center; gap: 8px; font-family: var(--titoli); font-weight: var(--peso); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: var(--testo); }
+  .marchio svg { width: 30px; height: 30px; color: var(--segno, var(--tinta)); flex: none; }
+  .car-b .marchio { text-transform: uppercase; letter-spacing: 0.01em; }
+  .logo .marchio { margin: 16px 0 12px; }
+  .logo p { color: var(--tenue); font-size: 13px; }
+  .oggi { background: var(--fondo); }
+  .etichetta { font-size: 12px; color: var(--tenue); }
+
+  /* Identità */
+  .tre { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 16px; }
+  .identita { padding: 0; overflow: hidden; }
+  .identita > div { padding: 16px; }
+  .identita > div + div { border-top: 1px solid var(--bordo); }
+  .colori { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+  .colori i { display: block; height: 44px; border-radius: 5px; border: 1px solid rgb(0 0 0 / 0.08); }
+  .colori span { display: block; font-size: 11px; line-height: 1.3; margin-top: 4px; color: var(--tenue); }
+  .colori b { display: block; font-weight: 500; color: var(--testo); }
+  .prova-titolo { font-family: var(--titoli); font-weight: var(--peso); font-size: 28px; line-height: 1.15; margin-top: 10px; color: var(--inchiostro); }
+  .prova-testo { font-family: var(--scritto); font-size: 14px; margin-top: 6px; color: var(--inchiostro); }
+  .prova-numeri { font-family: var(--numeri); font-weight: 500; font-size: 20px; margin-top: 6px; color: var(--inchiostro); font-variant-numeric: tabular-nums; }
+
+  /* Finta schermata dell'app */
+  .schermo { background: var(--carta); font-family: var(--scritto); color: var(--inchiostro); }
+  .schermo .barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--linea); border-radius: 7px 7px 0 0; padding: 10px 12px; }
+  .schermo .marchio { font-size: 20px; color: var(--inchiostro); }
+  .schermo .marchio svg { width: 22px; height: 22px; }
+  .primo { font: 600 13px/1 var(--scritto); background: var(--primario); color: var(--su-primario); border: 0; border-radius: 5px; padding: 11px 12px; }
+  .progetto { background: #fff; border: 1px solid var(--linea); border-top: 0; padding: 12px; display: flex; gap: 12px; }
+  .foto { width: 112px; height: 84px; flex: none; border-radius: 3px; background: #c9cdd3; position: relative; overflow: hidden; }
+  .foto svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foto em { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); background: #fff; color: #16181c; font: 500 11px/1 var(--numeri); font-style: normal; padding: 4px 6px; border-radius: 3px; white-space: nowrap; }
+  .progetto b { display: block; font-family: var(--titoli); font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .progetto small { display: block; font-size: 12px; color: var(--grigio); margin-top: 2px; }
+  .voci { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .voci span { font-size: 12px; border: 1px solid var(--linea); border-radius: 3px; padding: 2px 6px; }
+  .schede { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--linea); border-top: 0; border-radius: 0 0 7px 7px; text-align: center; font-size: 11px; color: var(--grigio); }
+  .schede span { padding: 10px 0 9px; border-top: 2px solid transparent; margin-top: -1px; }
+  .schede .qui { color: var(--attivo); font-weight: 600; border-top-color: var(--attivo); }
+
+  /* Nomi */
+  .gruppi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-top: 16px; }
+  .nomi { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .nomi button { font: 500 14px/1.2 inherit; color: var(--testo); background: #fff; border: 1px solid #c5cbd6; border-radius: 5px; padding: 7px 10px; cursor: pointer; }
+  .nomi button:hover { background: var(--fondo); }
+  .nomi button.scelto { background: var(--testo); border-color: var(--testo); color: #fff; }
+  .nomi button.mio { border-color: var(--testo); box-shadow: inset 0 0 0 1px var(--testo); }
+  .preferiti { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .preferiti b { font-weight: 600; }
+  .preferiti span { color: var(--tenue); }
+  .riparti { font: 500 13px/1 inherit; color: var(--testo); background: #fff; border: 1px solid #c5cbd6; border-radius: 5px; padding: 8px 10px; cursor: pointer; margin-top: 10px; }
+
+  body[data-solo] header, body[data-solo] .riparti { display: none; }
+  body[data-solo] section { display: none; margin-top: 0; }
+  body[data-solo="loghi"] #loghi, body[data-solo="identita"] #identita, body[data-solo="nomi"] #nomi { display: block; }
+</style>
+</head>
+<body>
+<!-- I segni, disegnati su una griglia di 64 unità -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-caposaldo" viewBox="0 0 64 64"><path d="M32 13 53 49H11Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="37.5" r="4.5" fill="currentColor"/></symbol>
+    <symbol id="s-norma" viewBox="0 0 64 64"><path d="M13 12v39h39Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M22 33v9h9Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-quota" viewBox="0 0 64 64"><path d="M11 17v30M53 17v30M24 32h16" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M14.5 32 25 25.5v13ZM49.5 32 39 25.5v13Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="s-tacca" viewBox="0 0 64 64"><path d="M11 46h42M12 46V20M22 46V34M32 46V27M42 46V34M52 46V20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-palina" viewBox="0 0 64 64"><path d="M28 6h8v45H28Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M28 6h8v9h-8ZM28 24h8v9h-8ZM28 42h8v9l-4 9-4-9Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="s-mira" viewBox="0 0 64 64"><circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="s-groma" viewBox="0 0 64 64"><path d="M32 14v36M14 32h36" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="12" r="5.5" fill="currentColor"/><circle cx="32" cy="52" r="5.5" fill="currentColor"/><circle cx="12" cy="32" r="5.5" fill="currentColor"/><circle cx="52" cy="32" r="5.5" fill="currentColor"/></symbol>
+    <symbol id="s-inquadra" viewBox="0 0 64 64"><path d="M10 22v-8a4 4 0 0 1 4-4h8M42 10h8a4 4 0 0 1 4 4v8M54 42v8a4 4 0 0 1-4 4h-8M22 54h-8a4 4 0 0 1-4-4v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M23 40 41 25" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="23" cy="40" r="5" fill="currentColor"/><circle cx="41" cy="25" r="5" fill="currentColor"/></symbol>
+    <symbol id="s-oggi" viewBox="0 0 64 64"><path d="M16 44V20h20a8 8 0 0 1 0 16H16m20 0 10 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h36M14 49v6M50 49v6" stroke="#2b8cce" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <header>
+    <h1>Nome, logo e identità: le proposte</h1>
+    <p class="guida">Tre cose da scegliere, anche separatamente: un segno, un'identità (colori e carattere) e un nome. Tocca un nome in fondo alla pagina per vederlo scritto su tutti i loghi.</p>
+  </header>
+
+  <section id="loghi">
+    <h2>Otto segni</h2>
+    <p class="guida">Ogni segno è mostrato come icona dell'app, in tre misure piccole a un solo colore e accanto al nome. Sono tutti disegnati con lo stesso tratto: si possono abbinare a qualunque nome e a qualunque delle tre identità.</p>
+    <div class="griglia" id="elenco-loghi"></div>
+  </section>
+
+  <section id="identita">
+    <h2>Tre identità</h2>
+    <p class="guida">Stessa app, tre caratteri diversi. Restano le regole di oggi: fondo bianco, riquadri piatti, un solo colore d'azione. Cambiano colore, carattere e tono.</p>
+    <div class="tre" id="elenco-identita"></div>
+  </section>
+
+  <section id="nomi">
+    <h2>I nomi</h2>
+    <p class="guida">I dieci che sceglierei io sono qui sotto con il perché; nei gruppi hanno il bordo scuro. Nessuno è ancora stato controllato tra i marchi registrati e sul Play Store: lo faccio su quelli che ti piacciono.</p>
+    <ul class="preferiti" id="preferiti"></ul>
+    <button class="riparti" id="riparti" type="button">Rimetti a ogni logo il suo nome</button>
+    <div class="gruppi" id="gruppi"></div>
+  </section>
+</main>
+
+<script>
+  const segno = (id) => `<svg viewBox="0 0 64 64"><use href="#s-${id}"/></svg>`;
+
+  const loghi = [
+    { id: "caposaldo", nome: "Caposaldo", car: "t", tinta: "#0F5C4D", sopra: "#fff", nota: "Sulle carte il triangolo con il punto segna il caposaldo: il punto fermo da cui parte ogni misura." },
+    { id: "norma", nome: "Norma", car: "t", tinta: "#0F5C4D", sopra: "#fff", nota: "La squadra da disegno. In latino si chiamava norma: la misura e la regola nella stessa parola." },
+    { id: "quota", nome: "Quota", car: "b", tinta: "#F6C700", sopra: "#17181A", segno: "#17181A", nota: "La linea di quota del disegno tecnico, con le due frecce. È quello che l'app scrive sulla foto." },
+    { id: "tacca", nome: "Tacca", car: "b", tinta: "#F6C700", sopra: "#17181A", segno: "#17181A", nota: "Le tacche del metro. È il segno che regge meglio da piccolo." },
+    { id: "palina", nome: "Palina", car: "p", tinta: "#C8201A", sopra: "#fff", nota: "L'asta bianca e rossa che il topografo pianta sul punto da rilevare." },
+    { id: "mira", nome: "Mira", car: "p", tinta: "#C8201A", sopra: "#fff", nota: "Il mirino che si vede mentre si misura: cerchio, croce e punto al centro." },
+    { id: "groma", nome: "Groma", car: "t", tinta: "#14201C", sopra: "#fff", nota: "La croce con i quattro fili a piombo degli agrimensori romani, vista dall'alto." },
+    { id: "inquadra", nome: "Fotometro", car: "b", tinta: "#17181A", sopra: "#F6C700", nota: "Gli angoli dell'inquadratura con una misura dentro: la foto e il metro nello stesso segno." },
+  ];
+
+  const identita = [
+    { titolo: "Catasto", sotto: "Istituzionale, da ufficio tecnico", segno: "caposaldo", nome: "Caposaldo", car: "t",
+      colori: [["Verde", "#0F5C4D"], ["Ocra", "#B7791F"], ["Inchiostro", "#14201C"], ["Carta", "#F5F6F3"], ["Bordo", "#DDE2DC"]],
+      primario: "#0F5C4D", suPrimario: "#fff", quota: "#B7791F", attivo: "#0F5C4D", inchiostro: "#14201C", grigio: "#5C6862",
+      carattere: "Titillium Web: è il carattere dei siti della pubblica amministrazione italiana.",
+      voce: "Preciso e pacato, come un documento d'ufficio. Il verde è l'unico colore d'azione; l'ocra si usa solo per le quote sulla foto." },
+    { titolo: "Fettuccia", sotto: "Da cantiere: il giallo e nero del metro", segno: "tacca", nome: "Tacca", car: "b",
+      colori: [["Giallo", "#F6C700"], ["Grafite", "#17181A"], ["Cemento", "#6A6D72"], ["Carta", "#F4F4F1"], ["Bordo", "#DEDED8"]],
+      primario: "#17181A", suPrimario: "#fff", quota: "#F6C700", attivo: "#17181A", inchiostro: "#17181A", grigio: "#6A6D72",
+      carattere: "Barlow Semi Condensed nei titoli e nei numeri, Barlow nel testo: le forme delle targhe e degli strumenti.",
+      voce: "Asciutto, da attrezzo. I pulsanti sono neri; il giallo sta solo nell'icona e nelle quote, mai nel testo, perché su bianco non si legge." },
+    { titolo: "Palina", sotto: "Il bianco e rosso degli strumenti da rilievo", segno: "palina", nome: "Palina", car: "p",
+      colori: [["Rosso", "#C8201A"], ["Nero", "#1A1A1A"], ["Grigio", "#66625E"], ["Carta", "#F6F5F4"], ["Bordo", "#E2DFDC"]],
+      primario: "#C8201A", suPrimario: "#fff", quota: "#C8201A", attivo: "#C8201A", inchiostro: "#1A1A1A", grigio: "#66625E",
+      carattere: "IBM Plex Sans nel testo, IBM Plex Mono nei numeri: le misure sono sempre incolonnate.",
+      voce: "Netto, si riconosce da lontano. Il rosso è il colore d'azione: gli errori vanno segnati in altro modo, con un'icona e una scritta." },
+  ];
+
+  // Nome, perché (solo per i preferiti)
+  const preferiti = [
+    ["Groma", "lo strumento degli agrimensori romani; corto, italiano, facile da ricordare"],
+    ["Palina", "l'asta del topografo; porta con sé il bianco e rosso. In città è anche il palo della fermata"],
+    ["Quota", "la misura scritta sul disegno: dice subito cosa fa l'app. Parola molto comune"],
+    ["Mira", "il mirino con cui si misura; quattro lettere. Esistono altri marchi con questo nome"],
+    ["Caposaldo", "il punto fermo del rilievo; serio, da ufficio tecnico. Più lungo degli altri"],
+    ["Norma", "squadra in latino, e regola. In Sicilia fa pensare prima a Bellini e alla pasta"],
+    ["Tacca", "la tacca del metro; breve e simpatico, meno istituzionale"],
+    ["Fotometro", "foto più metro, si capisce al volo. È anche il nome di uno strumento che misura la luce"],
+    ["Sopralluogo", "è la parola di chi fa questo lavoro; lunga, ma non va spiegata"],
+    ["Rilievo", "il nome di oggi: resta tra le scelte"],
+  ];
+  const gruppi = [
+    ["Strumenti del rilievo", ["Groma", "Palina", "Caposaldo", "Mira", "Stadia", "Picchetto", "Biffa", "Traguardo", "Livella", "Squadro", "Alidada", "Rotella", "Fettuccia", "Triplometro", "Piombo", "Poligonale"]],
+    ["Misura e disegno", ["Quota", "Tacca", "Metro", "Scala", "Spanna", "Palmo", "Pertica", "Tesa", "Calibro", "Modulo", "Sagoma", "Ingombro", "Battuta", "Misura"]],
+    ["Dal latino", ["Norma", "Mensor", "Mensura", "Regula", "Libella", "Limes", "Cardo", "Decumano", "Metior"]],
+    ["Parole nuove", ["Fotometro", "Fotoquota", "Quotafoto", "Misurafoto", "Scattometro", "Metroscatto", "Rilevo", "Rilevia", "Quotalo", "Inquadra", "Censio", "Metrica"]],
+    ["Il lavoro sul posto", ["Sopralluogo", "Rilievo", "Rilievo Rapido", "Sul Posto", "In Loco", "Scheda", "Verbale", "Accerta", "Constata", "Censo", "Scatta e Misura"]],
+    ["In inglese", ["Snapmeter", "Tapeshot", "Sizeshot", "Fieldsheet", "Measureshot"]],
+  ];
+  const miei = new Set(preferiti.map((p) => p[0]));
+
+  document.getElementById("elenco-loghi").innerHTML =
+    `<article class="riquadro logo oggi car-i" style="--tinta:#1d2e5f;--sopra:#fff">
+      <div class="riga"><div class="tessera">${segno("oggi")}</div><span class="etichetta">L'icona di oggi,<br>per confronto</span></div>
+      <div class="marchio"><span>Rilievo</span></div>
+      <p>Blu notte e Inter, gli stessi di GEOCUP: da fuori le due app sembrano la stessa.</p>
+    </article>` +
+    loghi.map((l) => `
+    <article class="riquadro logo car-${l.car}" style="--tinta:${l.tinta};--sopra:${l.sopra};--segno:${l.segno || l.tinta}">
+      <div class="riga"><div class="tessera">${segno(l.id)}</div><div class="piccoli">${segno(l.id)}${segno(l.id)}${segno(l.id)}</div></div>
+      <div class="marchio">${segno(l.id)}<span class="nome" data-suo="${l.nome}">${l.nome}</span></div>
+      <p>${l.nota}</p>
+    </article>`).join("");
+
+  document.getElementById("elenco-identita").innerHTML = identita.map((d) => `
+    <article class="riquadro identita car-${d.car}" style="--primario:${d.primario};--su-primario:${d.suPrimario};--attivo:${d.attivo};--inchiostro:${d.inchiostro};--grigio:${d.grigio};--carta:${d.colori[3][1]};--linea:${d.colori[4][1]};--tinta:${d.colori[0][1]};--segno:${d.attivo}">
+      <div>
+        <h3>${d.titolo}</h3>
+        <p class="etichetta">${d.sotto}</p>
+        <div class="colori">${d.colori.map((c) => `<div><i style="background:${c[1]}"></i><span><b>${c[0]}</b>${c[1]}</span></div>`).join("")}</div>
+      </div>
+      <div>
+        <p class="etichetta">${d.carattere}</p>
+        <p class="prova-titolo">Insegna a bandiera, lato strada</p>
+        <p class="prova-testo">Due misure prese in realtà aumentata e una sulla foto, con la posizione corretta a mano.</p>
+        <p class="prova-numeri">120,5 × 60,2 cm · 0,73 m²</p>
+      </div>
+      <div class="schermo">
+        <div class="barra"><span class="marchio">${segno(d.segno)}<span class="nome" data-suo="${d.nome}">${d.nome}</span></span><button class="primo" type="button" tabindex="-1">Nuovo rilievo</button></div>
+        <div class="progetto">
+          <div class="foto"><svg viewBox="0 0 112 84"><rect x="20" y="34" width="72" height="30" fill="#aeb4bc"/><path d="M20 30h72" stroke="#16181c" stroke-width="4.5" stroke-linecap="round"/><path d="M20 30h72" stroke="${d.quota}" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="30" r="3.5" fill="#fff" stroke="${d.quota}" stroke-width="2"/><circle cx="92" cy="30" r="3.5" fill="#fff" stroke="${d.quota}" stroke-width="2"/></svg><em>1,20 m</em></div>
+          <div><b>Insegna bar Centrale</b><small>Via Roma 12 · 6 dic 2026</small><div class="voci"><span>Luminosa</span><span>A bandiera</span></div></div>
+        </div>
+        <div class="schede"><span class="qui">Progetti</span><span>Scatta</span><span>Flag</span><span>Impostazioni</span></div>
+      </div>
+      <div><p class="etichetta">${d.voce}</p></div>
+    </article>`).join("");
+
+  document.getElementById("preferiti").innerHTML = preferiti.map((p) => `<li><b>${p[0]}</b> <span>— ${p[1]}</span></li>`).join("");
+  document.getElementById("gruppi").innerHTML = gruppi.map((g) => `
+    <div class="riquadro"><h3>${g[0]}</h3><div class="nomi">${g[1].map((n) => `<button type="button" class="${miei.has(n) ? "mio" : ""}">${n}</button>`).join("")}</div></div>`).join("");
+
+  // Un tocco su un nome lo scrive su tutti i loghi
+  const scrivi = (nome) => {
+    document.querySelectorAll(".nome").forEach((e) => (e.textContent = nome || e.dataset.suo));
+    document.querySelectorAll(".nomi button").forEach((b) => b.classList.toggle("scelto", b.textContent === nome));
+  };
+  document.getElementById("gruppi").addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON") scrivi(e.target.textContent);
+  });
+  document.getElementById("riparti").addEventListener("click", () => scrivi(""));
+
+  const dati = new URLSearchParams(location.search);
+  if (dati.get("solo")) document.body.dataset.solo = dati.get("solo");
+  if (dati.get("nome")) scrivi(dati.get("nome"));
+</script>
+</body>
+</html>

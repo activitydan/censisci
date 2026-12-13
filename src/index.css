@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+
+/* ---------------------------------------------------------------
+   RILIEVO · variabili di design, le stesse di GEOCUP.
+   Le regole d'uso sono in DESIGN.md. Ogni colore, angolo, ombra e
+   misura di testo dell'interfaccia viene da qui.
+---------------------------------------------------------------- */
+@theme static {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Testo */
+  --color-testo: #16203a;
+  --color-testo-2: #39435c;
+  --color-tenue: #5a657c;
+  /* Solo per segni grafici, mai per un testo da leggere */
+  --color-spento: #98a1b3;
+
+  /* Fondi e bordi */
+  --color-fondo-2: #f6f7f9;
+  --color-fondo-3: #eef0f4;
+  --color-bordo: #e3e6ec;
+  --color-bordo-tenue: #eef0f4;
+  --color-bordo-forte: #c5cbd6;
+
+  /* Azione, selezione, fuoco */
+  --color-azione: #1d2e5f;
+  --color-azione-forte: #15234b;
+  --color-selezione: #eaf1fa;
+  --color-fuoco: #2b8cce;
+  --color-velo: rgb(10 20 50 / 0.45);
+
+  /* Stati dell'interfaccia */
+  --color-conferma: #0b7a55;
+  --color-conferma-700: #0b6b4a;
+  --color-conferma-50: #e2f5ec;
+  --color-attenzione-700: #7a5600;
+  --color-attenzione-50: #fdf3d3;
+  --color-errore-700: #a3260f;
+  --color-errore-50: #fdeae6;
+
+  /* Fotocamera: l'unica schermata scura, perché sta sopra l'immagine */
+  --color-camera: #0b1226;
+  --color-quota: #2b8cce;
+
+  /*
+   * Sette misure di testo: 12, 13, 14, 16, 18, 20, 28 px.
+   * Un gradino più grandi di GEOCUP: quest'app si legge in strada, col telefono in mano e il sole addosso.
+   */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.25;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.45;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.1;
+
+  /* Quattro angoli: 2, 3, 5, 7 px */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+
+  /* Ombre: solo su ciò che sta sopra ad altro contenuto */
+  --shadow-mappa: 0 1px 2px rgb(16 24 40 / 0.12);
+  --shadow-sospeso: 0 6px 16px rgb(16 24 40 / 0.12), 0 1px 3px rgb(16 24 40 / 0.08);
+  --shadow-finestra: 0 16px 40px rgb(10 30 60 / 0.2);
+
+  --ease-uscita: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-compare: compare 0.18s var(--ease-uscita) both;
+  --animate-sale: sale 0.22s var(--ease-uscita) both;
+  --animate-dissolve: dissolvenza 0.15s linear both;
+
+  @keyframes compare {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes sale {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes dissolvenza {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Con "riduci movimento" restano i cambi di stato, senza spostamenti */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-compare: dissolvenza 0.15s linear both;
+    --animate-sale: dissolvenza 0.15s linear both;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    accent-color: var(--color-azione);
+    caret-color: var(--color-azione);
+    scrollbar-color: var(--color-bordo-forte) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-feature-settings: "cv11", "ss01", "calt";
+    color: var(--color-testo);
+    background: #fff;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: var(--color-selezione);
+    color: var(--color-testo);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fuoco);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /*
+   * Riscontro al tocco: mentre lo si preme, ogni tasto o collegamento si attenua.
+   * Il lampo grigio di Android è spento qui sopra, e il passaggio del mouse sul telefono arriva solo a dito alzato:
+   * senza questa regola chi preme non vede niente finché non lascia.
+   */
+  button:not(:disabled):active,
+  a[href]:active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    opacity: 0.65;
+  }
+}
+
+@layer components {
+  .cifre {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "cv11";
+  }
+
+  /* Riquadro: piatto, bordo da 1 px, nessuna ombra */
+  .scheda {
+    background: #fff;
+    border: 1px solid var(--color-bordo);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Campo di testo e menu a tendina: stessa altezza dei pulsanti */
+  .campo {
+    height: 2.25rem;
+    width: 100%;
+    border: 1px solid var(--color-bordo-forte);
+    border-radius: var(--radius-md);
+    background: #fff;
+    padding: 0 0.6875rem;
+    font-size: var(--text-base);
+    color: var(--color-testo);
+    transition: border-color 0.15s;
+  }
+  textarea.campo {
+    height: auto;
+    padding: 0.5rem 0.6875rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .campo::placeholder {
+    color: var(--color-tenue);
+  }
+  .campo:hover {
+    border-color: var(--color-tenue);
+  }
+  .campo:focus-visible {
+    border-color: var(--color-azione);
+    outline-offset: 0;
+  }
+  .campo:disabled {
+    background: var(--color-fondo-2);
+    color: var(--color-tenue);
+  }
+
+  /* Con il dito: bersagli da 48 px. Il testo è già da 16 px, così il telefono non ingrandisce la pagina */
+  @media (pointer: coarse) {
+    .campo {
+      height: 3rem;
+    }
+    textarea.campo {
+      height: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * Margini di sicurezza: barra di stato, tacca, barra dei gesti o dei tre pulsanti, su ogni lato.
+   * Niente di ciò che è ancorato a un bordo dello schermo deve finirci sotto: chi tocca un bordo usa queste classi.
+   * Non vanno messe sullo stesso elemento di un p-*, px-* o pb-*: il margine si perderebbe.
+   */
+  .pt-sicuro {
+    padding-top: var(--sicuro-alto);
+  }
+  .pb-sicuro {
+    padding-bottom: var(--sicuro-basso);
+  }
+  .px-sicuro {
+    padding-left: var(--sicuro-sx);
+    padding-right: var(--sicuro-dx);
+  }
+}
+
+/* Nell'app Android i valori li scrive il telefono (--safe-area-inset-*); nel browser arrivano da env(). */
+:root {
+  --sicuro-alto: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sicuro-basso: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sicuro-sx: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --sicuro-dx: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}
+
+/* Mappa: base in grigio come in GEOCUP, comandi piatti con l'ombra piccola */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-fondo-3);
+}
+.mappa-grigia .leaflet-tile-pane {
+  filter: grayscale(0.85) contrast(1.02);
+}
+.leaflet-bar {
+  border: 1px solid var(--color-bordo-forte) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-mappa) !important;
+}
+.leaflet-bar a {
+  color: var(--color-testo-2) !important;
+}
+/* Con il dito i tasti dello zoom sono da 48 px come gli altri: quelli di serie sono da 30 */
+@media (pointer: coarse) {
+  .leaflet-touch .leaflet-bar a {
+    width: 3rem !important;
+    height: 3rem !important;
+    line-height: 3rem !important;
+  }
+}
+.leaflet-control-attribution {
+  font-size: var(--text-2xs) !important;
+  color: var(--color-tenue) !important;
+}
+.segnaposto {
+  background: none;
+  border: 0;
+}

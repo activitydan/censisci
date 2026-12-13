@@ -1,0 +1,11 @@
+node_modules
+dist
+*.tsbuildinfo
+.vercel
+*.apk
+
+# Mai nel repository: la chiave con cui si firma l'app Android, le copie di riserva e gli APK consegnati
+android/firma/
+*.keystore
+backup/
+consegna/

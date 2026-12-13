@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Censisci: il logo</title>
+<style>
+  :root { --testo: #16203a; --tenue: #5a657c; --bordo: #e3e6ec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--testo); font: 14px/1.5 Inter, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; padding: 28px 24px 40px; }
+  h1 { font-size: 24px; margin: 0; font-weight: 600; }
+  h2 { font-size: 16px; margin: 0 0 12px; font-weight: 600; }
+  p { margin: 0; color: var(--tenue); }
+  section { margin-top: 28px; }
+  .riga { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .riquadro { border: 1px solid var(--bordo); border-radius: 7px; padding: 16px; }
+  .marchio { display: inline-flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .marchio svg { width: 44px; height: 44px; }
+  .due { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .due svg { width: 88px; height: 88px; display: block; margin-bottom: 10px; }
+  .due b { display: block; font-weight: 600; color: var(--testo); }
+  .tondo { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; }
+  .quadro { width: 88px; height: 88px; border-radius: 26px; overflow: hidden; }
+  .tondo svg, .quadro svg { width: 132px; height: 132px; margin: -22px; display: block; }
+  figure { margin: 0; text-align: center; font-size: 12px; color: var(--tenue); }
+  figcaption { margin-top: 6px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="misura" viewBox="0 0 64 64"><path d="M14 50h36M14 47v6M50 47v6" fill="none" stroke="#2b8cce" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="a" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1d2e5f"/><path d="M15 12h34L32 41.4Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><use href="#misura"/></symbol>
+    <symbol id="b" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1d2e5f"/><path d="M15 12h34L32 41.4Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="21.8" r="4" fill="#fff"/><use href="#misura"/></symbol>
+    <symbol id="c" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1d2e5f"/><path d="M15 12h34L32 41.4Z" fill="#fff" stroke="#e5352b" stroke-width="5" stroke-linejoin="round"/><use href="#misura"/></symbol>
+    <symbol id="oggi" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1d2e5f"/><path d="M16 44V20h20a8 8 0 0 1 0 16H16m20 0 10 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h36M14 49v6M50 49v6" stroke="#2b8cce" stroke-width="3" stroke-linecap="round"/></symbol>
+    <!-- Come lo disegna Android: fondo pieno e segno al centro, poi il telefono ritaglia -->
+    <symbol id="telefono" viewBox="0 0 108 108"><rect width="108" height="108" fill="#1d2e5f"/><g transform="translate(18.8 18.8) scale(1.1)"><path d="M15 12h34L32 41.4Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M14 50h36M14 47v6M50 47v6" fill="none" stroke="#2b8cce" stroke-width="3" stroke-linecap="round"/></g></symbol>
+  </defs>
+</svg>
+<main>
+  <h1>Censisci: il logo</h1>
+  <p>Lo stesso logo di prima: via la R, al suo posto il cartello di precedenza, disegnato con il tratto di Caposaldo. La misura sotto è larga quanto il cartello.</p>
+
+  <section class="riga">
+    <figure><svg width="64" height="64"><use href="#oggi"/></svg><figcaption>Prima</figcaption></figure>
+    <figure><svg width="160" height="160"><use href="#a"/></svg><figcaption>Adesso</figcaption></figure>
+    <figure><svg width="64" height="64"><use href="#a"/></svg><figcaption>64</figcaption></figure>
+    <figure><svg width="40" height="40"><use href="#a"/></svg><figcaption>40</figcaption></figure>
+    <figure><svg width="24" height="24"><use href="#a"/></svg><figcaption>24</figcaption></figure>
+    <figure><svg width="16" height="16"><use href="#a"/></svg><figcaption>16</figcaption></figure>
+    <figure><div class="tondo"><svg viewBox="0 0 108 108"><use href="#telefono"/></svg></div><figcaption>Sul telefono, tonda</figcaption></figure>
+    <figure><div class="quadro"><svg viewBox="0 0 108 108"><use href="#telefono"/></svg></div><figcaption>Sul Samsung</figcaption></figure>
+  </section>
+
+  <section>
+    <span class="marchio"><svg><use href="#a"/></svg>Censisci</span>
+  </section>
+
+  <section>
+    <h2>Due varianti, se le preferisci</h2>
+    <div class="due">
+      <div class="riquadro"><svg><use href="#a"/></svg><b>Quella messa nell'app</b><p>Solo il contorno bianco.</p></div>
+      <div class="riquadro"><svg><use href="#b"/></svg><b>Con il punto</b><p>Come nel triangolo di Caposaldo.</p></div>
+      <div class="riquadro"><svg><use href="#c"/></svg><b>Con i colori del cartello</b><p>Bordo rosso e interno bianco.</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

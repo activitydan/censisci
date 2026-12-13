@@ -1,0 +1,70 @@
+name: iPhone
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "src/**", ".github/workflows/ios.yml", "package.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  costruisci:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Pagine dell'app
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+      - name: Compila per iPhone (senza firma)
+        id: compila
+        run: |
+          mkdir -p esito
+          xcodebuild -version | tee esito/xcode.txt
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > "$RUNNER_TEMP/xcodebuild.log" 2>&1
+      - name: Impacchetta
+        if: success()
+        run: |
+          app=$(find "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry Censisci.ipa Payload)
+          cp "$RUNNER_TEMP/ipa/Censisci.ipa" esito/Censisci.ipa
+          echo riuscita > esito/stato.txt
+      - name: Raccogli gli errori
+        if: always()
+        run: |
+          mkdir -p esito
+          [ -f esito/stato.txt ] || echo fallita > esito/stato.txt
+          if [ -f "$RUNNER_TEMP/xcodebuild.log" ]; then
+            grep -E "(error|warning: unre|fatal)[: ]" "$RUNNER_TEMP/xcodebuild.log" | sort -u | head -400 > esito/errori.txt || true
+            tail -60 "$RUNNER_TEMP/xcodebuild.log" > esito/coda.txt
+          fi
+          echo "$GITHUB_SHA" > esito/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: censisci-iphone
+          path: esito
+      - name: Pubblica l'esito sul ramo ios-esito
+        if: always()
+        run: |
+          cd esito
+          git init -q -b ios-esito
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Esito della compilazione iPhone di $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-esito
